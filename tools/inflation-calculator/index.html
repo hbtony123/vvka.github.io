@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inflation Calculator — Future Cost & Purchasing Power | VVKA</title>
+  <meta name="description" content="See how inflation changes the cost of living over time. Calculate future prices and the future purchasing power of today's money.">
+  <link rel="canonical" href="https://vvka.com/tools/inflation-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Inflation Calculator — Future Cost & Purchasing Power | VVKA">
+  <meta property="og:description" content="See how inflation changes the cost of living over time. Calculate future prices and the future purchasing power of today's money.">
+  <meta property="og:url" content="https://vvka.com/tools/inflation-calculator/">
+  <meta property="og:site_name" content="VVKA">
+  <meta name="theme-color" content="#0d2b45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b45'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827744574384509" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Inflation Calculator","url":"https://vvka.com/tools/inflation-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See how inflation changes the cost of living over time. Calculate future prices and the future purchasing power of today's money."}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">VVKA<span>Finance Calculators</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#tools">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="tool-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#tools">Calculators</a><span>/</span>Inflation</nav>
+    <div class="tool-head">
+      <h1>Inflation Calculator</h1>
+      <p>Inflation quietly changes what your money can buy. Use this calculator to see what a sum of money today will cost in the future, and how much purchasing power today's money will lose over time.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <label for="amount">Amount in today's dollars</label>
+            <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="amount" type="number" min="0" step="1000" value="50000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="rate">Average annual inflation rate</label>
+            <div class="input-wrap has-suffix"><input id="rate" type="number" min="0" max="30" step="0.1" value="3" inputmode="decimal"><span class="suffix">%</span></div>
+          </div>
+          <div class="field">
+            <label for="years">Number of years</label>
+            <input id="years" type="number" min="0" max="80" step="1" value="20" inputmode="decimal">
+          </div>
+          <div class="error-msg" id="error">Please enter valid numbers (amount 0 or more, rate 0–30%, years 0–80).</div>
+          <p class="note">Uses a constant average inflation rate; actual inflation varies from year to year.</p>
+        </form>
+
+        <div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-main-label">Future cost of the same basket</div>
+            <div class="result-main" id="res-future">$0</div>
+            <div class="result-rows">
+              <div class="result-row"><span>Purchasing power of today's money</span><span id="res-power">$0</span></div>
+              <div class="result-row"><span>Purchasing power lost</span><span id="res-lost">$0</span></div>
+              <div class="result-row"><span>Total inflation</span><span id="res-total">0%</span></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div id="chart"></div>
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:#0e8f6a"></i>Cost of today's basket over time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article">
+      <h2>How to use the inflation calculator</h2>
+      <ol>
+        <li><strong>Enter an amount in today's dollars.</strong> This could be a monthly expense, a salary, a house price, or a savings goal.</li>
+        <li><strong>Enter an average annual inflation rate.</strong> Many central banks target around 2% per year. Long-run averages in developed economies have often been in the 2%–4% range, but periods of higher inflation happen. Try 2%, 3%, and 5% to see a range.</li>
+        <li><strong>Enter the number of years.</strong> The calculator compounds inflation annually.</li>
+      </ol>
+      <p>The main result shows what the same basket of goods and services would cost in the future. The rows underneath show how much purchasing power today's money retains, how much is lost, and the cumulative inflation rate over the period.</p>
+
+      <h2>Inflation formulas</h2>
+      <div class="formula">Future cost = Present amount × (1 + i)<sup>t</sup></div>
+      <div class="formula">Purchasing power = Future amount ÷ (1 + i)<sup>t</sup></div>
+      <ul>
+        <li><strong>i</strong> — average annual inflation rate as a decimal (3% = 0.03)</li>
+        <li><strong>t</strong> — number of years</li>
+      </ul>
+      <p>The first formula answers: "What will this cost later?" The second answers the reverse: "What will today's dollar be worth later?" They are the same equation rearranged. Cumulative inflation is <strong>(1 + i)<sup>t</sup> − 1</strong>.</p>
+
+      <h2>Worked example</h2>
+      <p>Suppose your household spends <strong>$50,000</strong> a year today, and inflation averages <strong>3%</strong> for <strong>20 years</strong>:</p>
+      <div class="formula">Future cost = 50,000 × 1.03<sup>20</sup> ≈ $90,306</div>
+      <p>The same lifestyle would cost about <strong>$90,306</strong> per year in 20 years — an 80.6% increase. Put differently, $50,000 set aside today would buy only about <strong>$27,684</strong> worth of goods at that time. Nearly 45% of its purchasing power would be gone, even though the bank balance still says $50,000.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Years from now</th><th>Cost of today's $50,000 lifestyle</th><th>Purchasing power of $50,000</th></tr></thead>
+          <tbody>
+            <tr><td>5</td><td>$57,964</td><td>$43,130</td></tr>
+            <tr><td>10</td><td>$67,196</td><td>$37,205</td></tr>
+            <tr><td>15</td><td>$77,898</td><td>$32,094</td></tr>
+            <tr><td>20</td><td>$90,306</td><td>$27,684</td></tr>
+            <tr><td>30</td><td>$121,363</td><td>$20,600</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why inflation matters for planning</h2>
+      <ul>
+        <li><strong>Savings targets should be inflation-adjusted.</strong> A goal that looks generous today may be inadequate in 20 years. If you need $50,000 of today's purchasing power, the future target at 3% inflation is roughly $90,000.</li>
+        <li><strong>Cash loses value in real terms.</strong> Money sitting in a low-interest account may look safe, but if it earns less than inflation, its purchasing power shrinks every year.</li>
+        <li><strong>Returns should be judged after inflation.</strong> A 5% nominal return during 3% inflation is only about 2% in real terms. To compare, subtract or divide out inflation rather than looking at the headline number.</li>
+        <li><strong>Long-term planning uses averages, not single years.</strong> Inflation varies: some years it is near zero, others it spikes. A constant rate is a simplification, but it captures the direction and rough magnitude.</li>
+      </ul>
+      <p>To estimate a real (inflation-adjusted) return, use the Fisher equation: <strong>real rate ≈ nominal rate − inflation rate</strong> (or more precisely, (1 + nominal) ÷ (1 + inflation) − 1). For example, a 7% nominal return with 3% inflation is about a 3.9% real return.</p>
+
+      <div class="callout"><strong>Note:</strong> This calculator uses a constant inflation rate and does not reflect changes in the prices of individual goods, taxes, or currency effects. Results are for educational purposes only and are not financial advice.</div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What inflation rate should I use?</summary>
+          <p>Many long-term plans use 2%–3%, close to common central bank targets. For a more cautious plan, try 4% or 5%. Running several rates shows how sensitive your goal is to inflation.</p>
+        </details>
+        <details>
+          <summary>What is the difference between nominal and real value?</summary>
+          <p>Nominal value is the number on the bank statement. Real value is what that money can actually buy after inflation. A savings balance can rise in nominal terms while falling in real terms.</p>
+        </details>
+        <details>
+          <summary>Does this calculator show historical inflation?</summary>
+          <p>No. It projects forward using the rate you enter. To check historical price changes, use a national statistics agency or central bank inflation calculator for your country.</p>
+        </details>
+        <details>
+          <summary>How does inflation affect my savings goal?</summary>
+          <p>If your goal is years away, raise the target by the expected inflation over that period. For example, a $50,000 goal in 20 years at 3% inflation requires about $90,306. Then use the <a href="/tools/savings-goal-calculator/">Savings Goal Calculator</a> with the inflated target.</p>
+        </details>
+        <details>
+          <summary>Can inflation be negative?</summary>
+          <p>Yes, that is called deflation, but it is uncommon and usually short-lived. This calculator accepts rates from 0% upward; for a rough deflation scenario, enter 0%.</p>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <div class="related-links">
+          <a href="/tools/savings-goal-calculator/">Savings Goal Calculator<small>Plan for an inflated target</small></a>
+          <a href="/tools/compound-interest-calculator/">Compound Interest Calculator<small>Compare nominal growth</small></a>
+          <a href="/tools/roi-calculator/">ROI Calculator<small>Evaluate investment returns</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var V = window.VVKA;
+  var form = document.getElementById('calc-form');
+  var err = document.getElementById('error');
+
+  function calc() {
+    var amt = V.num('amount'), r = V.num('rate') / 100, t = V.num('years');
+    var ok = isFinite(amt) && isFinite(r) && isFinite(t) && amt >= 0 && r >= 0 && r <= 0.3 && t >= 0 && t <= 80;
+    err.classList.toggle('show', !ok);
+    if (!ok) return;
+
+    var factor = Math.pow(1 + r, t);
+    var future = amt * factor;
+    var power = amt / factor;
+    var lost = amt - power;
+
+    document.getElementById('res-future').textContent = V.money(future, 2);
+    document.getElementById('res-power').textContent = V.money(power, 2);
+    document.getElementById('res-lost').textContent = V.money(lost, 2);
+    document.getElementById('res-total').textContent = V.pct(factor - 1, 1);
+
+    var maxYear = Math.max(1, Math.ceil(t));
+    var step = Math.max(1, Math.ceil(maxYear / 30));
+    var pts = [{ label: '0', value: amt }];
+    for (var y = step; y < maxYear; y += step) {
+      pts.push({ label: String(y), value: amt * Math.pow(1 + r, y) });
+    }
+    if (maxYear % step !== 0) pts.push({ label: String(maxYear), value: amt * Math.pow(1 + r, maxYear) });
+    V.lineChart(document.getElementById('chart'), pts, { color: '#0e8f6a', ariaLabel: 'Future cost over time' });
+  }
+
+  form.addEventListener('input', calc);
+  form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  calc();
+});
+</script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>VVKA</h4>
+        <p>Free, private, browser-based financial calculators. No account, no spreadsheets — just clear numbers you can act on.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+        <li><a href="/tools/compound-interest-calculator/">Compound Interest</a></li>
+        <li><a href="/tools/simple-interest-calculator/">Simple Interest</a></li>
+        <li><a href="/tools/savings-goal-calculator/">Savings Goal</a></li>
+        <li><a href="/tools/loan-payment-calculator/">Loan & Mortgage</a></li>
+        <li><a href="/tools/roi-calculator/">ROI</a></li>
+        <li><a href="/tools/inflation-calculator/">Inflation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VVKA. All rights reserved.</p>
+      <p>Disclaimer: VVKA calculators are provided for educational and informational purposes only. Results are estimates and do not constitute financial, investment, tax, or legal advice. Always verify figures with a qualified professional before making financial decisions.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>

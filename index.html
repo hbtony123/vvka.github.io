@@ -1,105 +1,164 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>诗词展示 - vvka.com</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: #181818;
-            font-family: 'SimSun', 'Microsoft YaHei', serif;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        /* 主内容区域 */
-        .main-content {
-            flex: 1;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding: 60px 20px 40px 20px;
-            overflow-y: auto;
-        }
-
-        /* 诗词卡片 - 国画背景（主题依赖） */
-        .poem-card {
-            border-radius: 16px;
-            padding: 60px 80px;
-            max-width: 700px;
-            width: 100%;
-            animation: fadeIn 0.6s ease-in-out;
-            text-align: center;
-            transition: box-shadow 0.4s ease, transform 0.4s ease, background 0.4s ease;
-        }
-        /* ...其余样式已略，完整样式请见先前版本... */
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VVKA — Free Online Financial Calculators</title>
+  <meta name="description" content="Free, fast, and private financial calculators: compound interest, simple interest, savings goals, loan payments, ROI, and inflation. No sign-up required.">
+  <link rel="canonical" href="https://vvka.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VVKA — Free Online Financial Calculators">
+  <meta property="og:description" content="Free, fast, and private financial calculators: compound interest, simple interest, savings goals, loan payments, ROI, and inflation. No sign-up required.">
+  <meta property="og:url" content="https://vvka.com/">
+  <meta property="og:site_name" content="VVKA">
+  <meta name="theme-color" content="#0d2b45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b45'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827744574384509" crossorigin="anonymous"></script>
 </head>
 <body>
-    <!-- 主内容区域 -->
-    <div class="main-content">
-        <div class="poem-card">
-            <div class="poem-title" id="poemTitle">加载中...</div>
-            <div class="poem-content" id="poemContent">
-                <div class="loading"></div>
-            </div>
-            <div class="poem-meta">
-                <div class="poem-author" id="poemAuthor">作者</div>
-                <div class="poem-dynasty" id="poemDynasty">朝代</div>
-                <div class="poem-period" id="poemPeriod">年代</div>
-            </div>
-            <div class="poem-info" id="poemInfo"></div>
-            <div class="poem-extra" id="poemExtra"></div>
-            <div class="hint">💡 按空格键或刷新页面查看下一首诗词</div>
-        </div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">VVKA<span>Finance Calculators</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#tools">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="container">
+    <h1>Free Financial Calculators That Give You Straight Answers</h1>
+    <p>Plan savings, compare loans, and understand investment growth in seconds. Every VVKA calculator runs entirely in your browser — no sign-up, no data collection, no spreadsheets.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/tools/compound-interest-calculator/">Try Compound Interest Calculator</a>
+      <a class="btn btn-ghost" href="#tools">Browse all calculators</a>
     </div>
+  </div>
+</section>
 
-    <!-- 底部搜索栏 -->
-    <div class="search-bar">
-        <div class="search-center">
-            <input 
-                type="text" 
-                class="search-input" 
-                id="searchInput" 
-                placeholder="搜索诗词、作者、朝代..."
-                autocomplete="off"
-            >
-            <button class="search-btn" id="searchBtn">搜索</button>
-            <div class="search-result-nav" id="searchResultNav" style="display:none;">
-                <button class="search-nav-btn" id="prevBtn" onclick="prevSearchResult()">‹</button>
-                <span class="search-result-count" id="searchResultCount"></span>
-                <button class="search-nav-btn" id="nextBtn" onclick="nextSearchResult()">›</button>
-                <button class="search-nav-btn search-nav-close" onclick="clearSearch()">✕</button>
-            </div>
-            <select class="category-select" id="categorySelect">
-                <option value="all" selected>全部</option>
-                <option value="tang">唐诗</option>
-                <option value="quanTangshi">全唐诗</option>
-                <option value="yuding">御定全唐詩</option>
-                <option value="song">宋词</option>
-                <option value="wudai">五代诗词</option>
-                <option value="yuanqu">元曲</option>
-                <option value="classics">经典文献</option>
-            </select>
-        </div>
-        <!-- 主题切换 -->
-        <div class="theme-switcher">
-            <button class="theme-btn active" data-theme="midnight" title="深夜静谧"></button>
-            <button class="theme-btn" data-theme="moonlight" title="月白清雅"></button>
-            <button class="theme-btn" data-theme="ink" title="墨韵古朴"></button>
-            <button class="theme-btn" data-theme="sakura" title="樱花粉韵"></button>
-        </div>
+<section class="section" id="tools">
+  <div class="container">
+    <h2>Financial Calculators</h2>
+    <p class="section-lead">Six focused tools for everyday money decisions. Each one shows the formula, a worked example, and answers to common questions so you can check the math yourself.</p>
+    <div class="tool-grid">
+      <div class="tool-card">
+        <span class="tag">Investing</span>
+        <h3><a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a></h3>
+        <p>See how a lump sum grows with monthly, quarterly, or annual compounding — including a year-by-year table and growth chart.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tag">Borrowing</span>
+        <h3><a href="/tools/simple-interest-calculator/">Simple Interest Calculator</a></h3>
+        <p>Calculate straightforward interest on a principal, rate, and term. Useful for short-term loans, notes, and quick estimates.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tag">Saving</span>
+        <h3><a href="/tools/savings-goal-calculator/">Savings Goal Calculator</a></h3>
+        <p>Work backwards from a target: find the monthly deposit needed to hit your savings goal, and see how much interest helps.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tag">Loans</span>
+        <h3><a href="/tools/loan-payment-calculator/">Loan &amp; Mortgage Calculator</a></h3>
+        <p>Estimate monthly payments, total interest, and payoff time for fixed-rate loans, and test how extra payments shorten the term.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tag">Investing</span>
+        <h3><a href="/tools/roi-calculator/">ROI Calculator</a></h3>
+        <p>Measure net profit, return on investment, and annualized return (CAGR) for stocks, real estate, or a business project.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tag">Planning</span>
+        <h3><a href="/tools/inflation-calculator/">Inflation Calculator</a></h3>
+        <p>Understand purchasing power: what today's money will buy in the future, and what a future price tag means in today's dollars.</p>
+      </div>
     </div>
-    <script>
-        // ... 保留完整原版 JS，这里省略，详细内容见历史版本 ...
-    </script>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>Why Use VVKA</h2>
+    <p class="section-lead">Most people do not need a complicated financial model. They need a trustworthy number, fast, and a clear explanation of how it was produced.</p>
+    <div class="tool-grid">
+      <div class="tool-card">
+        <h3>Private by design</h3>
+        <p>All calculations happen locally in your browser. The numbers you type are never sent to our servers or stored in an account.</p>
+      </div>
+      <div class="tool-card">
+        <h3>Transparent math</h3>
+        <p>Every tool page lists the exact formula, a worked example with real numbers, and a table so you can verify the result by hand.</p>
+      </div>
+      <div class="tool-card">
+        <h3>Free, no sign-up</h3>
+        <p>No paywalls, no email gates, no trials. Open a calculator, change the inputs, and get an instant answer on any device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>How to Get the Most From These Calculators</h2>
+    <div class="article">
+      <p>Financial calculators are only as useful as the assumptions behind them. Before you rely on a result, keep three habits in mind:</p>
+      <ol>
+        <li><strong>Use realistic rates.</strong> For long-term planning, a broad stock market index has historically returned roughly 7%–10% per year before inflation, but returns vary widely. A savings account may pay far less. Try a pessimistic, middle, and optimistic rate to see the range of outcomes.</li>
+        <li><strong>Match the time horizon to the goal.</strong> Money you need within two or three years generally should not be exposed to market swings. Longer horizons can tolerate more uncertainty, which is also when compounding has time to matter.</li>
+        <li><strong>Treat the output as a range, not a promise.</strong> Taxes, fees, inflation, and changes in income all affect real outcomes. Use the calculators to compare scenarios, then confirm important decisions with a qualified professional.</li>
+      </ol>
+      <h2>Which calculator should I start with?</h2>
+      <ul>
+        <li><strong>Saving for a goal</strong> (a house deposit, a car, an emergency fund): start with the <a href="/tools/savings-goal-calculator/">Savings Goal Calculator</a> to size the monthly deposit, then check growth in the <a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a>.</li>
+        <li><strong>Borrowing money</strong>: use the <a href="/tools/loan-payment-calculator/">Loan &amp; Mortgage Calculator</a> for fixed-rate amortizing loans, or the <a href="/tools/simple-interest-calculator/">Simple Interest Calculator</a> for interest-only arrangements.</li>
+        <li><strong>Evaluating an investment</strong>: the <a href="/tools/roi-calculator/">ROI Calculator</a> gives you percentage return and annualized growth; the <a href="/tools/inflation-calculator/">Inflation Calculator</a> helps you judge whether that return is actually ahead of rising prices.</li>
+      </ul>
+      <div class="callout">VVKA calculators are educational tools. They do not account for personal taxes, fees, or legal circumstances, and nothing on this site is financial advice.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>VVKA</h4>
+        <p>Free, private, browser-based financial calculators. No account, no spreadsheets — just clear numbers you can act on.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+        <li><a href="/tools/compound-interest-calculator/">Compound Interest</a></li>
+        <li><a href="/tools/simple-interest-calculator/">Simple Interest</a></li>
+        <li><a href="/tools/savings-goal-calculator/">Savings Goal</a></li>
+        <li><a href="/tools/loan-payment-calculator/">Loan & Mortgage</a></li>
+        <li><a href="/tools/roi-calculator/">ROI</a></li>
+        <li><a href="/tools/inflation-calculator/">Inflation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VVKA. All rights reserved.</p>
+      <p>Disclaimer: VVKA calculators are provided for educational and informational purposes only. Results are estimates and do not constitute financial, investment, tax, or legal advice. Always verify figures with a qualified professional before making financial decisions.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
 </body>
 </html>

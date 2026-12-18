@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compound Interest Calculator — Free Online Tool | VVKA</title>
+  <meta name="description" content="Calculate compound interest with monthly, quarterly, or annual compounding. See future value, total interest, a growth chart, and a year-by-year table.">
+  <link rel="canonical" href="https://vvka.com/tools/compound-interest-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compound Interest Calculator — Free Online Tool | VVKA">
+  <meta property="og:description" content="Calculate compound interest with monthly, quarterly, or annual compounding. See future value, total interest, a growth chart, and a year-by-year table.">
+  <meta property="og:url" content="https://vvka.com/tools/compound-interest-calculator/">
+  <meta property="og:site_name" content="VVKA">
+  <meta name="theme-color" content="#0d2b45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b45'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827744574384509" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator","url":"https://vvka.com/tools/compound-interest-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate compound interest with monthly, quarterly, or annual compounding. See future value, total interest, a growth chart, and a year-by-year table."}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">VVKA<span>Finance Calculators</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#tools">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="tool-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#tools">Calculators</a><span>/</span>Compound Interest</nav>
+    <div class="tool-head">
+      <h1>Compound Interest Calculator</h1>
+      <p>Enter a starting amount, an annual interest rate, and a time horizon to see how compound interest grows your money. Change the compounding frequency to compare annual, quarterly, monthly, and daily compounding.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <label for="principal">Starting principal</label>
+            <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="principal" type="number" min="0" step="100" value="10000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="rate">Annual interest rate <span class="hint">(nominal, %)</span></label>
+            <div class="input-wrap has-suffix"><input id="rate" type="number" min="0" max="100" step="0.05" value="6" inputmode="decimal"><span class="suffix">%</span></div>
+          </div>
+          <div class="field">
+            <label for="years">Time in years</label>
+            <input id="years" type="number" min="0" max="80" step="0.5" value="10" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="freq">Compounding frequency</label>
+            <select id="freq">
+              <option value="1">Annually</option>
+              <option value="2">Semiannually</option>
+              <option value="4">Quarterly</option>
+              <option value="12" selected>Monthly</option>
+              <option value="365">Daily</option>
+            </select>
+          </div>
+          <div class="error-msg" id="error">Please enter valid positive numbers (rate 0–100%, years 0–80).</div>
+          <p class="note">Interest is added to the balance at each compounding period and then earns interest itself.</p>
+        </form>
+
+        <div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-main-label">Future value</div>
+            <div class="result-main" id="res-fv">$0</div>
+            <div class="result-rows">
+              <div class="result-row"><span>Starting principal</span><span id="res-principal">$0</span></div>
+              <div class="result-row"><span>Total interest earned</span><span id="res-interest">$0</span></div>
+              <div class="result-row"><span>Effective annual rate (APY)</span><span id="res-apy">0%</span></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div id="chart"></div>
+            <div class="chart-legend"><span><i class="legend-dot" style="background:#0e8f6a"></i>Balance over time</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article">
+      <h2>How to use this compound interest calculator</h2>
+      <ol>
+        <li><strong>Enter your starting principal.</strong> This is the lump sum you already have to invest or save today, before any interest is added.</li>
+        <li><strong>Enter the annual interest rate.</strong> Use the nominal annual rate your bank, bond, or investment account quotes. For example, a high-yield savings account might quote 4.5%, while a diversified stock portfolio is often modeled at 7%–10% over long periods.</li>
+        <li><strong>Choose the time horizon in years.</strong> Fractional years are allowed. The longer the horizon, the more dramatic the effect of compounding becomes.</li>
+        <li><strong>Select the compounding frequency.</strong> This is how often interest is calculated and added to the balance. Most savings accounts compound monthly or daily; many bonds compound semiannually.</li>
+      </ol>
+      <p>The calculator updates instantly and shows the future value, the interest earned, the effective annual rate, a growth chart, and a year-by-year table below.</p>
+
+      <h2>Compound interest formula and calculation logic</h2>
+      <p>Compound interest is calculated with the standard future value formula:</p>
+      <div class="formula">A = P × (1 + r / n)<sup>n × t</sup></div>
+      <ul>
+        <li><strong>A</strong> — future value of the investment, including principal</li>
+        <li><strong>P</strong> — starting principal</li>
+        <li><strong>r</strong> — nominal annual interest rate, expressed as a decimal (6% = 0.06)</li>
+        <li><strong>n</strong> — number of compounding periods per year (12 for monthly, 365 for daily)</li>
+        <li><strong>t</strong> — time in years</li>
+      </ul>
+      <p>Total interest earned is <strong>A − P</strong>. The effective annual rate, or APY, is <strong>(1 + r / n)<sup>n</sup> − 1</strong>. It tells you the true annual growth rate once intra-year compounding is included, which makes it easier to compare accounts that compound at different frequencies.</p>
+
+      <h2>Worked example</h2>
+      <p>Suppose you invest <strong>$10,000</strong> at a nominal annual rate of <strong>6%</strong> for <strong>10 years</strong>, compounded monthly. Here r = 0.06, n = 12, and t = 10:</p>
+      <div class="formula">A = 10,000 × (1 + 0.06 / 12)<sup>12 × 10</sup> = 10,000 × 1.005<sup>120</sup> ≈ $18,193.97</div>
+      <p>You would earn about <strong>$8,193.97</strong> in interest, and the effective annual rate is about <strong>6.17%</strong>. The table below compares compounding frequencies for the same $10,000 at 6% over 10 years:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Compounding frequency</th><th>Future value</th><th>Interest earned</th><th>Effective annual rate</th></tr></thead>
+          <tbody>
+            <tr><td>Annually (n = 1)</td><td>$17,908.48</td><td>$7,908.48</td><td>6.00%</td></tr>
+            <tr><td>Semiannually (n = 2)</td><td>$18,061.11</td><td>$8,061.11</td><td>6.09%</td></tr>
+            <tr><td>Quarterly (n = 4)</td><td>$18,140.18</td><td>$8,140.18</td><td>6.14%</td></tr>
+            <tr><td>Monthly (n = 12)</td><td>$18,193.97</td><td>$8,193.97</td><td>6.17%</td></tr>
+            <tr><td>Daily (n = 365)</td><td>$18,220.29</td><td>$8,220.29</td><td>6.18%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice that more frequent compounding helps, but the difference shrinks quickly. Moving from annual to monthly compounding adds about $285 over a decade; moving from monthly to daily adds only about $26. The interest rate and the length of time matter far more than the compounding frequency.</p>
+
+      <h3>Year-by-year breakdown</h3>
+      <div class="table-wrap">
+        <table id="yearly-table">
+          <thead><tr><th>Year</th><th>Balance at year end</th><th>Interest earned that year</th></tr></thead>
+          <tbody><tr><td colspan="3">Enter values above to see the schedule.</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Why compounding accelerates over time</h2>
+      <p>Compound interest creates a feedback loop: each period's interest is added to the principal, so the next period earns interest on a larger balance. In the early years the growth looks almost linear. Later, the curve steepens because the base keeps expanding. With $10,000 at 6% compounded monthly, the balance is about $13,489 after five years, $18,194 after ten, and $33,102 after twenty. The second decade adds more than the first and second combined.</p>
+      <p>This is why time horizon is the most powerful variable in the formula. Starting ten years earlier often matters more than finding an extra half-point of return, and it is also why interrupting compounding — by withdrawing interest or cashing out early — is costly.</p>
+
+      <div class="callout"><strong>Important:</strong> This calculator assumes a constant rate and no taxes, fees, or additional contributions. Real investment returns fluctuate and are not guaranteed. Results are for educational purposes only and are not financial advice.</div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is the difference between compound interest and simple interest?</summary>
+          <p>Simple interest is calculated only on the original principal. Compound interest is calculated on the principal plus all interest already earned, so the balance grows faster over time. Our <a href="/tools/simple-interest-calculator/">Simple Interest Calculator</a> shows the simple-interest version for comparison.</p>
+        </details>
+        <details>
+          <summary>Does compounding frequency make a big difference?</summary>
+          <p>It makes a modest difference. At a 6% nominal rate, annual compounding produces an effective rate of 6.00%, monthly produces 6.17%, and daily produces 6.18%. The rate and time horizon usually have a much larger impact than frequency.</p>
+        </details>
+        <details>
+          <summary>What interest rate should I use?</summary>
+          <p>Use the rate your account or investment actually quotes for short-term savings. For long-term projections, many people test a range such as 5%, 7%, and 9% to see how sensitive the result is. No calculator can predict future market returns.</p>
+        </details>
+        <details>
+          <summary>Can I add monthly contributions?</summary>
+          <p>This tool models a single lump sum. If you plan to contribute regularly, use the <a href="/tools/savings-goal-calculator/">Savings Goal Calculator</a>, which solves for the monthly deposit needed to reach a target amount.</p>
+        </details>
+        <details>
+          <summary>Does the calculator account for inflation or taxes?</summary>
+          <p>No. Results are shown in nominal dollars before taxes and fees. To see how inflation erodes purchasing power, run the ending balance through our <a href="/tools/inflation-calculator/">Inflation Calculator</a>.</p>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <div class="related-links">
+          <a href="/tools/savings-goal-calculator/">Savings Goal Calculator<small>How much to save each month</small></a>
+          <a href="/tools/simple-interest-calculator/">Simple Interest Calculator<small>Interest without compounding</small></a>
+          <a href="/tools/inflation-calculator/">Inflation Calculator<small>Adjust for rising prices</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var V = window.VVKA;
+  var form = document.getElementById('calc-form');
+  var err = document.getElementById('error');
+
+  function calc() {
+    var P = V.num('principal'), r = V.num('rate') / 100, t = V.num('years'), n = parseInt(document.getElementById('freq').value, 10);
+    var ok = isFinite(P) && isFinite(r) && isFinite(t) && P >= 0 && r >= 0 && r <= 1 && t >= 0 && t <= 80;
+    err.classList.toggle('show', !ok);
+    if (!ok) return;
+    var fv = P * Math.pow(1 + r / n, n * t);
+    var interest = fv - P;
+    var apy = Math.pow(1 + r / n, n) - 1;
+    document.getElementById('res-fv').textContent = V.money(fv, 2);
+    document.getElementById('res-principal').textContent = V.money(P, 2);
+    document.getElementById('res-interest').textContent = V.money(interest, 2);
+    document.getElementById('res-apy').textContent = V.pct(apy, 2);
+
+    // chart + table by whole years
+    var maxYear = Math.max(1, Math.ceil(t));
+    var pts = [{ label: '0', value: P }];
+    var rows = [];
+    var prev = P;
+    for (var y = 1; y <= maxYear; y++) {
+      var bal = P * Math.pow(1 + r / n, n * Math.min(y, t));
+      pts.push({ label: String(y), value: bal });
+      rows.push('<tr><td>' + y + '</td><td>' + V.money(bal, 2) + '</td><td>' + V.money(bal - prev, 2) + '</td></tr>');
+      prev = bal;
+    }
+    V.lineChart(document.getElementById('chart'), pts, { color: '#0e8f6a', ariaLabel: 'Balance growth over time' });
+    var tbody = document.querySelector('#yearly-table tbody');
+    if (maxYear > 60) {
+      rows = rows.slice(0, 60);
+      rows.push('<tr><td colspan="3">Showing the first 60 years.</td></tr>');
+    }
+    tbody.innerHTML = rows.join('');
+  }
+
+  form.addEventListener('input', calc);
+  form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  calc();
+});
+</script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>VVKA</h4>
+        <p>Free, private, browser-based financial calculators. No account, no spreadsheets — just clear numbers you can act on.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+        <li><a href="/tools/compound-interest-calculator/">Compound Interest</a></li>
+        <li><a href="/tools/simple-interest-calculator/">Simple Interest</a></li>
+        <li><a href="/tools/savings-goal-calculator/">Savings Goal</a></li>
+        <li><a href="/tools/loan-payment-calculator/">Loan & Mortgage</a></li>
+        <li><a href="/tools/roi-calculator/">ROI</a></li>
+        <li><a href="/tools/inflation-calculator/">Inflation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VVKA. All rights reserved.</p>
+      <p>Disclaimer: VVKA calculators are provided for educational and informational purposes only. Results are estimates and do not constitute financial, investment, tax, or legal advice. Always verify figures with a qualified professional before making financial decisions.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>

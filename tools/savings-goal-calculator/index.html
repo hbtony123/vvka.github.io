@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savings Goal Calculator — How Much to Save Monthly | VVKA</title>
+  <meta name="description" content="Find out how much you need to save each month to reach a savings goal. Includes interest earned, total contributions, and a progress chart.">
+  <link rel="canonical" href="https://vvka.com/tools/savings-goal-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Savings Goal Calculator — How Much to Save Monthly | VVKA">
+  <meta property="og:description" content="Find out how much you need to save each month to reach a savings goal. Includes interest earned, total contributions, and a progress chart.">
+  <meta property="og:url" content="https://vvka.com/tools/savings-goal-calculator/">
+  <meta property="og:site_name" content="VVKA">
+  <meta name="theme-color" content="#0d2b45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b45'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827744574384509" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Savings Goal Calculator","url":"https://vvka.com/tools/savings-goal-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find out how much you need to save each month to reach a savings goal. Includes interest earned, total contributions, and a progress chart."}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">VVKA<span>Finance Calculators</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#tools">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="tool-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#tools">Calculators</a><span>/</span>Savings Goal</nav>
+    <div class="tool-head">
+      <h1>Savings Goal Calculator</h1>
+      <p>Work backwards from your target. Tell the calculator how much you want to save, how much you already have, and when you need it — and it will show the monthly deposit required, how much you will contribute in total, and how much interest does the heavy lifting.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <label for="target">Savings goal</label>
+            <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="target" type="number" min="0" step="500" value="50000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="current">Amount already saved</label>
+            <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="current" type="number" min="0" step="100" value="5000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="rate">Expected annual return</label>
+            <div class="input-wrap has-suffix"><input id="rate" type="number" min="0" max="30" step="0.1" value="5" inputmode="decimal"><span class="suffix">%</span></div>
+          </div>
+          <div class="field">
+            <label for="years">Years until you need the money</label>
+            <input id="years" type="number" min="0.25" max="60" step="0.5" value="5" inputmode="decimal">
+          </div>
+          <div class="error-msg" id="error">Please enter valid numbers (goal above 0, years 0.25–60, rate 0–30%).</div>
+          <p class="note">Assumes deposits are made at the end of each month and interest compounds monthly.</p>
+        </form>
+
+        <div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-main-label">Monthly deposit needed</div>
+            <div class="result-main" id="res-monthly">$0</div>
+            <div class="result-rows">
+              <div class="result-row"><span>Total deposits over the term</span><span id="res-contrib">$0</span></div>
+              <div class="result-row"><span>Interest earned</span><span id="res-interest">$0</span></div>
+              <div class="result-row"><span>Goal</span><span id="res-goal">$0</span></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div id="chart"></div>
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:#0e8f6a"></i>Projected balance</span>
+              <span><i class="legend-dot" style="background:#b7791f"></i>Contributions only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article">
+      <h2>How to use the savings goal calculator</h2>
+      <ol>
+        <li><strong>Enter your goal.</strong> This is the amount you want to have at the end — a house deposit, a car, a wedding, or a fully funded emergency fund.</li>
+        <li><strong>Enter what you have already saved.</strong> Existing savings will keep growing, so they reduce the monthly amount you need.</li>
+        <li><strong>Enter an expected annual return.</strong> Use a realistic rate for where the money will sit: a savings account might earn 3%–5%, while a diversified portfolio might be modeled at 6%–8% over long horizons. Enter 0% to plan without any investment growth.</li>
+        <li><strong>Enter the number of years.</strong> The calculator converts this into monthly periods and solves for the deposit that hits the target exactly.</li>
+      </ol>
+      <p>The result panel shows the required monthly deposit, the total amount you will contribute from your own pocket, and the interest earned along the way.</p>
+
+      <h2>Formula and calculation logic</h2>
+      <p>The calculator uses the future value of an ordinary annuity combined with the future value of your existing savings. With monthly rate <em>i = r / 12</em> and total months <em>N = 12 × t</em>:</p>
+      <div class="formula">FV = P × (1 + i)<sup>N</sup> + PMT × [ ((1 + i)<sup>N</sup> − 1) ÷ i ]</div>
+      <p>Solving for the monthly deposit PMT gives:</p>
+      <div class="formula">PMT = (Goal − P × (1 + i)<sup>N</sup>) × i ÷ ((1 + i)<sup>N</sup> − 1)</div>
+      <ul>
+        <li><strong>P</strong> — amount already saved</li>
+        <li><strong>Goal</strong> — target balance</li>
+        <li><strong>i</strong> — monthly return (annual rate ÷ 12)</li>
+        <li><strong>N</strong> — number of monthly deposits</li>
+      </ul>
+      <p>If the existing savings alone would already reach the goal, the required deposit is shown as $0 and the projected balance exceeds the goal.</p>
+
+      <h2>Worked example</h2>
+      <p>You want to save <strong>$50,000</strong> in <strong>5 years</strong>, you already have <strong>$5,000</strong>, and you expect a <strong>5%</strong> annual return. Here i = 0.05 / 12 ≈ 0.004167 and N = 60:</p>
+      <div class="formula">PMT = (50,000 − 5,000 × 1.004167<sup>60</sup>) × 0.004167 ÷ (1.004167<sup>60</sup> − 1) ≈ $640.87</div>
+      <p>You would deposit about <strong>$640.87 per month</strong>. Over 60 months that is <strong>$38,452</strong> of your own money. Your existing $5,000 grows to roughly $6,417, and the remaining <strong>$6,548</strong> of the goal comes from investment growth.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Component</th><th>Amount</th><th>Share of goal</th></tr></thead>
+          <tbody>
+            <tr><td>Starting savings (grown at 5%)</td><td>$6,417</td><td>12.8%</td></tr>
+            <tr><td>Monthly deposits (60 × $640.87)</td><td>$38,452</td><td>76.9%</td></tr>
+            <tr><td>Interest earned</td><td>$6,548</td><td>13.1%</td></tr>
+            <tr><td><strong>Total at end of year 5</strong></td><td><strong>$50,000</strong></td><td><strong>100%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice how the split changes with time. If you stretched the same goal over 10 years, the required deposit would fall to roughly $320 per month, and interest would cover a much larger share. Time is the most forgiving variable in any savings plan.</p>
+
+      <h2>Tips for hitting your savings goal</h2>
+      <ul>
+        <li><strong>Be conservative with returns.</strong> If the money is needed in under five years, a high assumed return is risky. Try the calculation at 0% or 2% as a worst case and see whether the monthly deposit is still affordable.</li>
+        <li><strong>Automate the deposit.</strong> A transfer scheduled for payday removes the monthly decision and makes the plan far more likely to succeed.</li>
+        <li><strong>Revisit the plan once a year.</strong> Raises, unexpected expenses, and rate changes all shift the number. A two-minute annual check keeps the goal realistic.</li>
+        <li><strong>Keep short-term goals in cash-like accounts.</strong> Money you will spend within a few years generally should not be exposed to market drops right before you need it.</li>
+      </ul>
+
+      <div class="callout"><strong>Note:</strong> This calculator assumes a constant monthly return and deposits at month-end. Actual investment returns vary and are not guaranteed. Results are educational and are not financial advice.</div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What if I can't afford the monthly amount?</summary>
+          <p>Try three levers: extend the time horizon, lower the goal, or assume a higher (but realistic) return. Extending the deadline usually has the biggest effect because it adds both more deposits and more compounding time.</p>
+        </details>
+        <details>
+          <summary>Should I include interest in my savings goal?</summary>
+          <p>Only if the money is genuinely invested and you are comfortable with the risk. For goals within two or three years, entering 0%–2% gives a safer plan that does not depend on market performance.</p>
+        </details>
+        <details>
+          <summary>What if I already have more than my goal?</summary>
+          <p>The calculator will show a $0 monthly deposit and a projected balance above the goal. You can stop saving for this goal or raise the target.</p>
+        </details>
+        <details>
+          <summary>Does it account for inflation?</summary>
+          <p>No. The result is in today's dollars. If your goal is many years away, consider raising the target for expected inflation using our <a href="/tools/inflation-calculator/">Inflation Calculator</a>.</p>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <div class="related-links">
+          <a href="/tools/compound-interest-calculator/">Compound Interest Calculator<small>Project lump-sum growth</small></a>
+          <a href="/tools/inflation-calculator/">Inflation Calculator<small>Adjust your goal for rising prices</small></a>
+          <a href="/tools/roi-calculator/">ROI Calculator<small>Compare investment returns</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var V = window.VVKA;
+  var form = document.getElementById('calc-form');
+  var err = document.getElementById('error');
+
+  function calc() {
+    var goal = V.num('target'), cur = V.num('current'), r = V.num('rate') / 100, t = V.num('years');
+    var ok = isFinite(goal) && isFinite(cur) && isFinite(r) && isFinite(t) && goal > 0 && cur >= 0 && r >= 0 && r <= 0.3 && t >= 0.25 && t <= 60;
+    err.classList.toggle('show', !ok);
+    if (!ok) return;
+
+    var i = r / 12, N = Math.round(t * 12);
+    var grown = cur * Math.pow(1 + i, N);
+    var pmt = 0;
+    if (grown < goal) {
+      pmt = i === 0 ? (goal - grown) / N : (goal - grown) * i / (Math.pow(1 + i, N) - 1);
+    }
+    var contrib = pmt * N;
+    var interest = goal - cur - contrib;
+    if (pmt === 0) interest = grown - cur;
+
+    document.getElementById('res-monthly').textContent = V.money(pmt, 2);
+    document.getElementById('res-contrib').textContent = V.money(contrib, 2);
+    document.getElementById('res-interest').textContent = V.money(interest, 2);
+    document.getElementById('res-goal').textContent = V.money(goal, 2);
+
+    var pts = [{ label: '0', value: cur, value2: cur }];
+    var maxYear = Math.max(1, Math.ceil(t));
+    for (var y = 1; y <= maxYear; y++) {
+      var m = Math.min(Math.round(y * 12), N);
+      var bal = cur * Math.pow(1 + i, m) + (i === 0 ? pmt * m : pmt * ((Math.pow(1 + i, m) - 1) / i));
+      pts.push({ label: String(y), value: bal, value2: cur + pmt * m });
+    }
+    V.lineChart(document.getElementById('chart'), pts, { color: '#0e8f6a', series2: true, ariaLabel: 'Projected savings balance' });
+  }
+
+  form.addEventListener('input', calc);
+  form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  calc();
+});
+</script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>VVKA</h4>
+        <p>Free, private, browser-based financial calculators. No account, no spreadsheets — just clear numbers you can act on.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+        <li><a href="/tools/compound-interest-calculator/">Compound Interest</a></li>
+        <li><a href="/tools/simple-interest-calculator/">Simple Interest</a></li>
+        <li><a href="/tools/savings-goal-calculator/">Savings Goal</a></li>
+        <li><a href="/tools/loan-payment-calculator/">Loan & Mortgage</a></li>
+        <li><a href="/tools/roi-calculator/">ROI</a></li>
+        <li><a href="/tools/inflation-calculator/">Inflation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VVKA. All rights reserved.</p>
+      <p>Disclaimer: VVKA calculators are provided for educational and informational purposes only. Results are estimates and do not constitute financial, investment, tax, or legal advice. Always verify figures with a qualified professional before making financial decisions.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>

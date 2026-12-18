@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan & Mortgage Payment Calculator — Free Online Tool | VVKA</title>
+  <meta name="description" content="Estimate your monthly loan or mortgage payment, total interest, and payoff schedule for any fixed-rate loan. See the effect of extra monthly payments.">
+  <link rel="canonical" href="https://vvka.com/tools/loan-payment-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Loan & Mortgage Payment Calculator — Free Online Tool | VVKA">
+  <meta property="og:description" content="Estimate your monthly loan or mortgage payment, total interest, and payoff schedule for any fixed-rate loan. See the effect of extra monthly payments.">
+  <meta property="og:url" content="https://vvka.com/tools/loan-payment-calculator/">
+  <meta property="og:site_name" content="VVKA">
+  <meta name="theme-color" content="#0d2b45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b45'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3827744574384509" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Loan & Mortgage Payment Calculator","url":"https://vvka.com/tools/loan-payment-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate your monthly loan or mortgage payment, total interest, and payoff schedule for any fixed-rate loan. See the effect of extra monthly payments."}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">VVKA<span>Finance Calculators</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#tools">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="tool-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#tools">Calculators</a><span>/</span>Loan &amp; Mortgage</nav>
+    <div class="tool-head">
+      <h1>Loan &amp; Mortgage Payment Calculator</h1>
+      <p>Estimate the monthly payment on a fixed-rate loan or mortgage, see how much interest you will pay over the full term, and test how an extra monthly payment shortens the payoff time.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <label for="amount">Loan amount</label>
+            <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="amount" type="number" min="0" step="1000" value="300000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="rate">Annual interest rate</label>
+            <div class="input-wrap has-suffix"><input id="rate" type="number" min="0" max="30" step="0.05" value="6.5" inputmode="decimal"><span class="suffix">%</span></div>
+          </div>
+          <div class="field">
+            <label for="years">Loan term</label>
+            <select id="years">
+              <option value="5">5 years</option>
+              <option value="10">10 years</option>
+              <option value="15">15 years</option>
+              <option value="20">20 years</option>
+              <option value="25">25 years</option>
+              <option value="30" selected>30 years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="extra">Extra monthly payment <span class="hint">(optional)</span></label>
+            <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="extra" type="number" min="0" step="50" value="0" inputmode="decimal"></div>
+          </div>
+          <div class="error-msg" id="error">Please enter valid numbers (amount above 0, rate 0–30%, extra payment 0 or more).</div>
+          <p class="note">Assumes a fixed interest rate and a fully amortizing loan with monthly payments.</p>
+        </form>
+
+        <div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-main-label">Monthly payment</div>
+            <div class="result-main" id="res-payment">$0</div>
+            <div class="result-rows">
+              <div class="result-row"><span>Total interest over the term</span><span id="res-interest">$0</span></div>
+              <div class="result-row"><span>Total paid (principal + interest)</span><span id="res-total">$0</span></div>
+              <div class="result-row"><span>Payoff time</span><span id="res-payoff">0 years</span></div>
+              <div class="result-row"><span>Interest saved by extra payments</span><span id="res-saved">$0</span></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div id="chart"></div>
+            <div class="chart-legend"><span><i class="legend-dot" style="background:#0e8f6a"></i>Remaining balance</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article">
+      <h2>How to use the loan calculator</h2>
+      <ol>
+        <li><strong>Enter the loan amount.</strong> For a mortgage, this is the purchase price minus your down payment — the principal you actually borrow.</li>
+        <li><strong>Enter the annual interest rate.</strong> Use the fixed APR quoted by the lender. Even a 0.5% difference changes the monthly payment noticeably over a long term.</li>
+        <li><strong>Pick the term.</strong> Common choices are 15 or 30 years for mortgages, and 3–7 years for auto or personal loans.</li>
+        <li><strong>Add an extra monthly payment if you want.</strong> The calculator simulates the loan month by month with the extra amount applied entirely to principal, and reports the interest saved and the earlier payoff date.</li>
+      </ol>
+      <p>The results show the required monthly payment, total interest, total amount paid, actual payoff time, and a chart of the declining balance.</p>
+
+      <h2>Loan payment formula</h2>
+      <p>For a fixed-rate, fully amortizing loan, the monthly payment is calculated with the annuity formula:</p>
+      <div class="formula">M = P × i ÷ (1 − (1 + i)<sup>−n</sup>)</div>
+      <ul>
+        <li><strong>M</strong> — monthly payment</li>
+        <li><strong>P</strong> — loan principal</li>
+        <li><strong>i</strong> — monthly interest rate (annual rate ÷ 12)</li>
+        <li><strong>n</strong> — total number of monthly payments (years × 12)</li>
+      </ul>
+      <p>Total interest is the sum of all payments minus the principal: <strong>M × n − P</strong>. Each payment is split between interest on the remaining balance and principal repayment. Early payments are mostly interest; later payments are mostly principal. That is why extra payments made early in the loan save far more interest than the same extra payments made near the end.</p>
+
+      <h2>Worked example</h2>
+      <p>Consider a <strong>$300,000</strong> mortgage at <strong>6.5%</strong> for <strong>30 years</strong>. Here i = 0.065 / 12 ≈ 0.005417 and n = 360:</p>
+      <div class="formula">M = 300,000 × 0.005417 ÷ (1 − 1.005417<sup>−360</sup>) ≈ $1,896.20</div>
+      <p>Over 30 years you would make 360 payments of $1,896.20, totaling about <strong>$682,633</strong>. Of that, roughly <strong>$382,633</strong> is interest — more than the original loan. The table below compares three scenarios for the same $300,000 at 6.5%:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scenario</th><th>Monthly payment</th><th>Total interest</th><th>Payoff time</th></tr></thead>
+          <tbody>
+            <tr><td>30-year term</td><td>$1,896.20</td><td>$382,633</td><td>30 years</td></tr>
+            <tr><td>15-year term</td><td>$2,613.32</td><td>$170,398</td><td>15 years</td></tr>
+            <tr><td>30-year term + $200 extra</td><td>$2,096.20</td><td>$279,185</td><td>23 years 1 month</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Adding just $200 per month cuts the payoff time by nearly seven years and saves roughly <strong>$103,449</strong> in interest. The 15-year loan saves even more, but requires a much higher fixed payment every month. The right choice depends on how much payment flexibility you need.</p>
+
+      <h2>Understanding amortization</h2>
+      <p>In the first year of the 30-year example, most of each payment goes to interest because the balance is still near $300,000. As the balance falls, the interest portion shrinks and more of each payment reduces principal. This is why the remaining-balance curve in the chart is steep at first and flattens later, and why the balance does not fall in a straight line.</p>
+      <p>Two practical consequences follow. First, refinancing early in a loan has a larger effect on total interest than refinancing late. Second, any extra principal payment has an outsized benefit early on, because it removes interest that would otherwise compound over many remaining years.</p>
+
+      <h2>What this calculator does not include</h2>
+      <ul>
+        <li><strong>Property taxes, insurance, and HOA fees.</strong> Mortgage payments often include escrow for these costs; add them separately to your housing budget.</li>
+        <li><strong>Closing costs and origination fees.</strong> These affect the APR and the true cost of borrowing.</li>
+        <li><strong>Adjustable rates.</strong> This tool assumes a fixed rate for the entire term.</li>
+        <li><strong>Mortgage interest tax deductions.</strong> Tax treatment varies by country and personal situation.</li>
+      </ul>
+
+      <div class="callout"><strong>Note:</strong> Results are estimates based on the inputs provided and do not include fees, taxes, or insurance. They are for educational purposes only and are not financial advice.</div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How much house can I afford?</summary>
+          <p>A common guideline is to keep total housing costs below 28%–30% of gross monthly income, and total debt payments below 36%–43%. Work backwards: multiply your monthly housing budget by the loan factor for your rate and term to estimate a comfortable loan amount, then add your down payment.</p>
+        </details>
+        <details>
+          <summary>Is a 15-year or 30-year mortgage better?</summary>
+          <p>A 15-year loan has a higher monthly payment but dramatically less total interest. A 30-year loan offers lower required payments and more flexibility — you can always pay extra when finances allow, as the extra-payment field shows.</p>
+        </details>
+        <details>
+          <summary>How much does an extra payment save?</summary>
+          <p>It depends on when you start and the interest rate. In the example above, $200 extra per month on a $300,000 loan at 6.5% saves about $103,449 and shortens the term by nearly seven years.</p>
+        </details>
+        <details>
+          <summary>Does this calculator work for auto and personal loans?</summary>
+          <p>Yes. Enter the amount financed, the APR, and the term in years (for a 60-month auto loan, that is 5 years). The formula is the same for any fixed-rate amortizing loan.</p>
+        </details>
+        <details>
+          <summary>Why is the total interest so much larger than the loan?</summary>
+          <p>Because interest is charged on the outstanding balance every month for the entire term. At 6.5% over 30 years, the balance declines slowly at first, so a large amount of interest accrues before the principal is substantially reduced.</p>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <div class="related-links">
+          <a href="/tools/simple-interest-calculator/">Simple Interest Calculator<small>Interest-only arrangements</small></a>
+          <a href="/tools/compound-interest-calculator/">Compound Interest Calculator<small>Growth of savings and investments</small></a>
+          <a href="/tools/roi-calculator/">ROI Calculator<small>Compare returns on investments</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var V = window.VVKA;
+  var form = document.getElementById('calc-form');
+  var err = document.getElementById('error');
+
+  function calc() {
+    var P = V.num('amount'), r = V.num('rate') / 100, years = parseInt(document.getElementById('years').value, 10), extra = V.num('extra');
+    var ok = isFinite(P) && isFinite(r) && isFinite(years) && isFinite(extra) && P > 0 && r >= 0 && r <= 0.3 && extra >= 0;
+    err.classList.toggle('show', !ok);
+    if (!ok) return;
+
+    var n = years * 12, i = r / 12;
+    var M = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+    var totalInterest = M * n - P;
+
+    // simulate with extra payment
+    var bal = P, months = 0, interestPaid = 0;
+    var maxMonths = n + 1;
+    while (bal > 0.005 && months < maxMonths) {
+      var int = bal * i;
+      var pay = M + extra;
+      if (pay > bal + int) pay = bal + int;
+      interestPaid += int;
+      bal = bal + int - pay;
+      months++;
+    }
+    var saved = Math.max(0, totalInterest - interestPaid);
+    var yPay = Math.floor(months / 12), mPay = months % 12;
+
+    document.getElementById('res-payment').textContent = V.money(M, 2);
+    document.getElementById('res-interest').textContent = V.money(totalInterest, 2);
+    document.getElementById('res-total').textContent = V.money(P + totalInterest, 2);
+    document.getElementById('res-payoff').textContent = yPay + ' years' + (mPay ? ' ' + mPay + ' months' : '');
+    document.getElementById('res-saved').textContent = V.money(saved, 2);
+
+    // yearly balance chart
+    var pts = [{ label: '0', value: P }];
+    var b = P, paidMonths = 0;
+    var chartYears = Math.min(years, 40);
+    for (var y = 1; y <= chartYears; y++) {
+      for (var k = 0; k < 12 && b > 0; k++) {
+        var ii = b * i;
+        var pp = M + extra;
+        if (pp > b + ii) pp = b + ii;
+        b = b + ii - pp;
+        paidMonths++;
+      }
+      pts.push({ label: String(y), value: Math.max(0, b) });
+      if (b <= 0) break;
+    }
+    V.lineChart(document.getElementById('chart'), pts, { color: '#0e8f6a', ariaLabel: 'Remaining loan balance over time' });
+  }
+
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  calc();
+});
+</script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>VVKA</h4>
+        <p>Free, private, browser-based financial calculators. No account, no spreadsheets — just clear numbers you can act on.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+        <li><a href="/tools/compound-interest-calculator/">Compound Interest</a></li>
+        <li><a href="/tools/simple-interest-calculator/">Simple Interest</a></li>
+        <li><a href="/tools/savings-goal-calculator/">Savings Goal</a></li>
+        <li><a href="/tools/loan-payment-calculator/">Loan & Mortgage</a></li>
+        <li><a href="/tools/roi-calculator/">ROI</a></li>
+        <li><a href="/tools/inflation-calculator/">Inflation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 VVKA. All rights reserved.</p>
+      <p>Disclaimer: VVKA calculators are provided for educational and informational purposes only. Results are estimates and do not constitute financial, investment, tax, or legal advice. Always verify figures with a qualified professional before making financial decisions.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>
